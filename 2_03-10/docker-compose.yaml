@@ -1,0 +1,11 @@
+services:
+  backend:
+    image: devopsnsteph/simple-backend:0.1
+    ports:
+      - "8080:8080"
+  frontend:
+    image: devopsnsteph/simple-frontend:0.1
+    ports:
+      - "5001:5001"
+    depends_on:
+      - backend
