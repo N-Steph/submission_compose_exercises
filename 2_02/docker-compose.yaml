@@ -3,5 +3,4 @@ services:
     image: devopsdockeruh/simple-web-service
     ports:
       - "8080:8080"
-    post_start:
-      - command: /usr/src/app/server
+    command: ["server"]
