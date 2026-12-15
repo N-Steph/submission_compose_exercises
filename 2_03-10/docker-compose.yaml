@@ -1,28 +1,28 @@
 services:
   backend:
     image: devopsnsteph/simple-backend:0.1
-    ports:
-      - "8080:8080"
+    #ports:
+      #- "8080:8080"
     environment:
-      - REDIS_HOST=redis-cache
-      - POSTGRES_HOST=database
+      - REDIS_HOST=redis
+      - POSTGRES_HOST=db
       - POSTGRES_USER=postgres
       - POSTGRES_PASSWORD=postgres
       - POSTGRES_DATABASE=postgres
       - REQUEST_ORIGIN=http://localhost:8000
     restart: on-failure
 
-  redis-cache:
-    image: redis 
+  redis:
+    image: redis
 
   frontend:
-    image: devopsnsteph/simple-frontend:0.1
-    ports:
-      - "5001:5001" 
+    image: devopsnsteph/simple-frontend:0.2
+    #ports:
+     # - "5001:5001"
     depends_on:
       - backend
 
-  database:
+  db:
     image: postgres:18
     restart: unless-stopped
     environment:
@@ -33,8 +33,8 @@ services:
   nginx:
     image: nginx
     ports:
-      - 8000:80
+      - "8000:80"
     volumes:
       - ./nginx.conf:/etc/nginx/nginx.conf:ro
     depends_on:
-      - frontend 
+      - frontend
