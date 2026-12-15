@@ -5,6 +5,7 @@ services:
       - "8080:8080"
     environment:
       - REDIS_HOST=redis-cache
+      - POSTGRES_HOST=database
     restart: on-failure
 
   redis-cache:
@@ -16,3 +17,9 @@ services:
       - "5001:5001"
     depends_on:
       - backend
+
+  database:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      - POSTGRES_PASSWORD=postgres
