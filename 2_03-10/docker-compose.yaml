@@ -6,6 +6,10 @@ services:
     environment:
       - REDIS_HOST=redis-cache
       - POSTGRES_HOST=database
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DATABASE=postgres
+      - REQUEST_ORIGIN=http://localhost:8000
     restart: on-failure
 
   redis-cache:
@@ -14,7 +18,7 @@ services:
   frontend:
     image: devopsnsteph/simple-frontend:0.1
     ports:
-      - "5001:5001"
+      - "5001:5001" 
     depends_on:
       - backend
 
